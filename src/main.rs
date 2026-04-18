@@ -58,7 +58,7 @@ fn main() {
     let upstream_sockaddrs: Vec<std::net::SocketAddr> =
         cfg.listeners.iter().map(|lc| lc.connect).collect();
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "android"))]
     let backend = match sniffer::linux::AfPacketBackend::open(&upstream_sockaddrs) {
         Ok(b) => b,
         Err(e) => {
